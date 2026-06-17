@@ -1,0 +1,19 @@
+# Konfigurasi Netlify (dipakai saat deploy/backend aktif).
+# Build & hosting PWA + serverless functions.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Endpoint API ringkas: /api/* -> fungsi serverless
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA fallback — semua route lain ke index.html (app tidak pakai URL routing)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
